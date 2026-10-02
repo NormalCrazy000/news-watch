@@ -1,0 +1,11 @@
+{
+  "name": "Ebinter – News dagli EBT",
+  "url": "https://www.ebinter.it/news-dagli-ebt/",
+  "config": {
+    "strategy": "json",
+    "source": "https://www.ebinter.it/wp-json/wp/v2/posts?per_page=1&categories=6&_fields=id,date,title,link",
+    "idPath": "0.id",
+    "datePath": "0.date",
+    "titlePath": "0.title.rendered"
+  }
+}

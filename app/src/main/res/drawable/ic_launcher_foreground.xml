@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bell: "something new" -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,30 C46,30 40,36 40,44 L40,58 L35,64 L35,67 L73,67 L73,64 L68,58 L68,44 C68,36 62,30 54,30 Z M49,70 C49,73 51,75 54,75 C57,75 59,73 59,70 Z" />
+</vector>
