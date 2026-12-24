@@ -18,7 +18,9 @@ Richiede **Android 8.0** o successivo.
 2. Aprilo dal telefono e consenti l'installazione da questa fonte (browser o app File) quando Android lo chiede.
 3. Avvia **NewsWatch** e consenti le notifiche.
 
-> ⚠️ **Aggiornamenti:** ogni versione è firmata con una chiave diversa, quindi Android non installa una nuova versione sopra la precedente. Per aggiornare:
+Per aggiornare, scarica il nuovo `.apk` e aprilo: si installa sopra la versione precedente e le pagine restano.
+
+> ⚠️ **Se hai una versione precedente alla 1.0.1**, che era firmata con un'altra chiave, serve un'ultima reinstallazione:
 > 1. per ogni pagina, salva la configurazione con **⋮ → Copia configurazione**;
 > 2. disinstalla l'app e installa la nuova versione;
 > 3. reincolla le configurazioni con **+**.
@@ -77,6 +79,22 @@ La pagina contiene parti che cambiano da sole, come banner, contatori o date. Us
 **Che dati escono dal telefono?**
 Solo le richieste alle pagine che controlli, fatte come le farebbe un normale browser. Non ci sono server di NewsWatch né statistiche d'uso.
 
+**L'antivirus segnala l'app. È sicura?**
+Alcuni antivirus segnalano le app installate fuori dagli store. Per controllare che il file sia quello originale, verifica la firma dal PC con `apksigner`, incluso negli Android SDK Build-Tools:
+
+```bash
+apksigner verify --print-certs newswatch-vX.Y.Z.apk
+```
+
+L'impronta SHA-256 del certificato deve essere questa (`apksigner` la scrive in minuscolo e senza `:`):
+
+```
+84:42:47:B5:7E:02:E4:B5:F2:75:B6:C3:53:BE:B7:5C:F0:8B:47:A3:92:31:D4:42:63:15:54:50:D1:24:0E:97
+```
+
+**Posso controllare qualsiasi sito?**
+L'app visita le pagine in automatico e alcuni siti lo vietano: spetta a te rispettare le condizioni d'uso di quelli che aggiungi.
+
 ---
 
 ## Per sviluppatori
@@ -85,14 +103,20 @@ Kotlin + Jetpack Compose, WorkManager, OkHttp + Jsoup. Architettura e scelte son
 
 ```bash
 ./gradlew assembleDebug                    # compila l'APK di debug
-./gradlew installDebug                     # installa sul telefono collegato via USB
+./gradlew installDebug                     # installa "NewsWatch Debug" sul telefono collegato via USB
 ./gradlew testDebugUnitTest                # test offline (gli stessi della pipeline)
 ./gradlew testDebugUnitTest -Plive         # anche i test sui siti reali
-./release.sh                               # nuova versione: GitHub Actions pubblica la release con l'APK
+./release.sh                               # nuova versione: GitHub Actions pubblica la release con l'APK firmato
 ```
+
+"NewsWatch Debug" è un'app separata: sta accanto a quella ufficiale e ha una sua lista di pagine. Le release si firmano solo su GitHub Actions, quindi per compilare il progetto non serve la chiave.
 
 Per provare una configurazione dal PC, con lo stesso codice dell'app:
 
 ```bash
 ./gradlew :app:testDebugUnitTest --tests '*ConfigCheckTest*' -Pconfig="$PWD/sites/ebinter-news.json" --console=plain | grep RESULT
 ```
+
+## Licenza
+
+[MIT](LICENSE). Le licenze delle librerie incluse nell'app sono in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

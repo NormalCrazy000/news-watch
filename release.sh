@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Maven-style release: sets versionName to the release version, commits and tags it,
 # then moves to the next -SNAPSHOT version and pushes everything.
-# GitHub Actions builds the debug APK from the tag and publishes the release.
+# GitHub Actions builds the signed APK from the tag and publishes the release.
 # Usage: ./release.sh [RELEASE_VERSION [NEXT_SNAPSHOT_VERSION]]   (asks for missing values)
 set -euo pipefail
 

@@ -2,7 +2,7 @@
 
 L'obiettivo è simulare una newsletter per i siti che non ce l'hanno. L'app avvisa quando una pagina pubblica qualcosa di nuovo e mostra da quanti giorni non succede.
 
-L'app è per **uso personale**: non va sul Play Store, non ha server né account.
+L'app è un **progetto personale**, distribuito pubblicamente solo su GitHub Releases: non va sul Play Store, non ha server né account.
 
 ---
 
@@ -14,6 +14,8 @@ L'app è per **uso personale**: non va sul Play Store, non ha server né account
 | Controlli periodici | WorkManager, ogni 3 h (configurabile: 1/3/6/12/24) | Sopravvive a riavvii e Doze senza un servizio sempre attivo |
 | Rete e parsing | OkHttp + Jsoup | Jsoup legge sia HTML sia XML (RSS/Atom) |
 | Dati | Un file JSON (`files/watches.json`) | Bastano pochi siti, e un file si ispeziona facilmente; Room sarebbe stato eccessivo |
+| Firma delle release | Una chiave fissa, solo su GitHub Actions (secret `RELEASE_KEYSTORE_BASE64` e `RELEASE_KEYSTORE_PASSWORD`); l'originale è in KeePass | Gli aggiornamenti si installano sopra la versione precedente; senza l'originale non si potrebbe più aggiornare l'app |
+| Build di debug | App separata, `com.newswatch.debug` | È firmata con un'altra chiave: così si installa accanto a quella ufficiale senza toccarne i dati |
 | Dove gira | Tutto sul telefono | Niente server da mantenere |
 | Intelligenza | Solo in fase di configurazione (skill `/analyze-site`), mai durante i controlli | I controlli devono essere deterministici e funzionare offline dal PC |
 
@@ -33,7 +35,7 @@ I primi due danno una vera data di pubblicazione. Gli altri dicono solo "è camb
 
 - **Strada normale (telefono):** l'utente condivide un link e `AutoDetect` prova, in ordine, feed, API WordPress e testo della zona principale. Se il testo cambia tra due richieste consecutive, l'app lo segnala.
 - **Siti difficili (PC):** la skill [`.claude/skills/analyze-site`](.claude/skills/analyze-site/SKILL.md) analizza la pagina e scrive una configurazione JSON. La verifica con `ConfigCheckTest`, che fa due controlli e richiede che diano lo stesso risultato, e la invia al telefono tramite adb come se fosse un "Condividi".
-- **Codice nuovo** solo quando nessuna strategia esistente va bene. In quel caso l'app va ricompilata e reinstallata.
+- **Codice nuovo** solo quando nessuna strategia esistente va bene. In quel caso si prova con la build di debug e serve una nuova release per averlo nell'app ufficiale.
 
 La configurazione è lo stesso JSON in tutti i passaggi: lo produce la skill, lo incolli in **+**, lo esporti con *Copia configurazione*, ed è salvato in `sites/`.
 
@@ -70,6 +72,6 @@ CheckWorker (WorkManager, rete richiesta)
 
 ## 4. Idee per il futuro
 
-- [ ] Release firmate con una chiave fissa, così gli aggiornamenti si installano sopra la versione precedente.
+- [x] Release firmate con una chiave fissa, così gli aggiornamenti si installano sopra la versione precedente (2026-12-24).
 - [ ] Esportare e importare tutte le pagine in un unico file.
 - [ ] Mostrare lo storico delle ultime novità di una pagina.

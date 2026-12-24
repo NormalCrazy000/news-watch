@@ -1,0 +1,4 @@
+<!-- Debug builds install next to the official app: a different name tells them apart. -->
+<resources>
+    <string name="app_name">NewsWatch Debug</string>
+</resources>
