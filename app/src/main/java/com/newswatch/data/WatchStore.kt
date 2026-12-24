@@ -10,7 +10,8 @@ import java.io.File
 
 /**
  * All watches in one JSON file. A handful of sites doesn't need a database, and a plain file is
- * easy to inspect (`adb shell run-as com.newswatch cat files/watches.json`).
+ * easy to inspect (debug build only:
+ * `adb shell run-as com.newswatch.debug cat files/watches.json`).
  */
 class WatchStore private constructor(context: Context) {
     private val file = File(context.filesDir, "watches.json")

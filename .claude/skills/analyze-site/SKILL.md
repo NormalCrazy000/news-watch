@@ -74,9 +74,11 @@ id and a date give a real "last news day"; page hashes only say "something chang
 
 ## When no strategy fits
 
-Only then extend the app — this needs a rebuild and reinstall, so say so first:
+Only then extend the app — the official app gets it only with the next release, so say so first:
 1. Add the strategy to `WatchConfig` (`STRATEGIES`, fields, JSON, `label()`) and to `Checker.check`.
 2. Keep it deterministic and throw an `IOException` with an Italian message when the expected data
    is missing (a silent "no change" hides a broken watch).
 3. Add the site to `LiveSitesTest`, run `./gradlew testDebugUnitTest`, then the config check above.
-4. Rebuild and install: `./gradlew installDebug`.
+4. Try it on the phone: `./gradlew installDebug` installs "NewsWatch Debug" next to the official app.
+   Send the config as in step 8, but to `com.newswatch.debug/com.newswatch.ui.MainActivity`.
+5. Once released (`./release.sh`, run by the user) and updated on the phone, send it to the official app.

@@ -1,6 +1,6 @@
 # NewsWatch
 
-Android page-change notifier ("a newsletter for sites without one"): checks pages periodically, notifies on new content, shows "last news N days ago". Personal use, all on-device, no server. Kotlin + Jetpack Compose, package `com.newswatch`, minSdk 26.
+Android page-change notifier ("a newsletter for sites without one"): checks pages periodically, notifies on new content, shows "last news N days ago". Personal project, distributed publicly only on GitHub Releases; all on-device, no server. Kotlin + Jetpack Compose, package `com.newswatch`, minSdk 26.
 
 - `README.md`: user guide (Italian). Update it when a user-visible feature, setting or limitation changes.
 - `DESIGN.md`: architecture, decisions and ideas (Italian). Tick ideas with the date when done.
@@ -12,13 +12,15 @@ The user is not an Android developer: Claude writes the code and guides building
 
 ```bash
 ./gradlew assembleDebug                 # build
-./gradlew installDebug                  # install on the USB-connected phone
+./gradlew installDebug                  # install "NewsWatch Debug" on the USB-connected phone
 ./gradlew testDebugUnitTest             # offline JVM tests (what CI runs)
 ./gradlew testDebugUnitTest -Plive      # + LiveSitesTest against real sites
 ./gradlew :app:testDebugUnitTest --tests '*ConfigCheckTest*' -Pconfig="$PWD/sites/<name>.json" --console=plain | grep RESULT
                                         # run a config (or a file with just a URL) through the app's code, twice
 ./release.sh [RELEASE [NEXT_SNAPSHOT]]  # tag a release; asks for missing versions
 ```
+
+The debug build is a separate app (`com.newswatch.debug`), installed next to the official one with its own watches. Release builds need the signing key, which only GitHub Actions has: `assembleRelease` fails locally by design.
 
 ## Code map
 
@@ -40,4 +42,4 @@ The user is not an Android developer: Claude writes the code and guides building
 
 ## Releases
 
-`release.sh` sets `versionName`/`versionCode` in `app/build.gradle.kts`, commits, tags `vX.Y.Z`, moves to the next `-SNAPSHOT`, and pushes (must be on a clean `main` in sync with `origin`). The tag triggers `.github/workflows/release.yml`, which fails if the tag does not match `versionName`, runs the tests, and attaches `newswatch-vX.Y.Z-debug.apk` to the GitHub release. There is no release keystore, so each CI build has a different signing key and updates require uninstalling. Remote: `git@github.com:NormalCrazy000/news-watch.git` (SSH; `gh` may not be authenticated).
+`release.sh` sets `versionName`/`versionCode` in `app/build.gradle.kts`, commits, tags `vX.Y.Z`, moves to the next `-SNAPSHOT`, and pushes (must be on a clean `main` in sync with `origin`). The tag triggers `.github/workflows/release.yml`, which fails if the tag does not match `versionName`, runs the tests, and builds the APK signed with the fixed release key (secrets `RELEASE_KEYSTORE_BASE64` and `RELEASE_KEYSTORE_PASSWORD`), checks its certificate fingerprint, and attaches `newswatch-vX.Y.Z.apk` to the GitHub release. The original key is in the user's KeePass: never regenerate it, or installed apps could not be updated. Remote: `git@github.com:NormalCrazy000/news-watch.git` (SSH; `gh` may not be authenticated).
