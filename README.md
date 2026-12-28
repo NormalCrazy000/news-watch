@@ -117,6 +117,18 @@ Per provare una configurazione dal PC, con lo stesso codice dell'app:
 ./gradlew :app:testDebugUnitTest --tests '*ConfigCheckTest*' -Pconfig="$PWD/sites/ebinter-news.json" --console=plain | grep RESULT
 ```
 
+## Controllo delle vulnerabilità
+
+[OSV-Scanner](https://google.github.io/osv-scanner/) e [Trivy](https://trivy.dev) cercano vulnerabilità note nelle dipendenze. Segnalano soltanto: se aggiornare lo decidi tu.
+
+- **A ogni commit**, sul tuo computer: un avviso, il commit prosegue. Si attiva una volta per clone con `git config core.hooksPath .githooks`.
+- **A ogni push e ogni giorno**, su GitHub: il controllo diventa rosso per qualsiasi vulnerabilità.
+- **A mano**: `scripts/vuln_scan.sh`, oppure `scripts/vuln_scan.sh --gradle` per le librerie risolte da Gradle (più lento).
+
+Le versioni nuove aspettano: Dependabot le propone solo dopo almeno 7 giorni. I suoi aggiornamenti di sicurezza invece non aspettano, se sono attivi nelle impostazioni del repository.
+
+Per accettare una vulnerabilità, elencala in `osv-scanner.toml` e in `.trivyignore.yaml`, con il motivo e una scadenza.
+
 ## Licenza
 
 [MIT](LICENSE). Le licenze delle librerie incluse nell'app sono in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
